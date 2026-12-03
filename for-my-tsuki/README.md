@@ -1,24 +1,13 @@
-# For my Tsuki — cinematic letter
+# For my Tsuki ♡ — cinematic v7
 
-A romantic single-page letter experience made with HTML, CSS and vanilla JavaScript.
+Open `index.html` in a browser (keep all files in one folder).
 
-## Run locally
+- `index.html` — structure (envelope intro + opened letter scene)
+- `style.css` — all styling. The opened scene is a fixed 1456×819 composition that scales to any desktop screen; on phones/portrait it becomes a stacked layout.
+- `script.js` — opening sequence (seal glow → letter slides out → scene), falling petals/sparks, replay button
+- `envelope.png` — envelope (background removed, transparent)
+- `rose.png` — rose with ribbon (the hanging "For my Tsuki" tag is HTML/CSS)
+- `velvet.png` — velvet drape backdrop for the opened scene
 
-1. Extract the ZIP archive.
-2. Open the `for-my-tsuki` folder in VS Code.
-3. Open `index.html` with Live Server (or open it directly in a browser).
-
-## Files
-
-- `index.html` — page structure and letter text
-- `style.css` — intro, envelope, opened scene, phone layout, petals
-- `script.js` — envelope opening, replay, scene scaling, falling petals and sparks
-- `envelope.png`, `rose.png` — artwork
-- `velvet.png` — velvet fabric behind the opened scene (replace with your own photo if you like; keep a transparent top edge)
-
-## How the opened scene works
-
-On landscape screens (>=1100px wide) the scene is a fixed 1672x941 composition that script.js scales to fit
-the window, so it always looks like the mockup. On phones and tablets it switches to a stacked layout.
-
-Google Fonts (Cormorant Garamond, Parisienne, DM Sans) are loaded online. Everything else is local.
+## Music
+Put your song in this folder as `song.mp3` — it starts (with a soft fade-in) when the envelope is opened. A round button in the bottom-right corner mutes/unmutes it. The song starts at 1:55 (`START_AT = 115` in `script.js`) and loops back to that moment. Change `START_AT` to begin from another second, or set `YOUTUBE_ID` for a YouTube fallback (works only when the site is hosted online, not from a local file).

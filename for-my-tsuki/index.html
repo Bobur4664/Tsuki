@@ -8,48 +8,31 @@
   <title>For my Tsuki ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500&family=Parisienne&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- shared SVG bits: heart, corner flourish, paper edge filter -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5.2 15.4 2 11.6 2 7.8 2 4.8 4.4 2.7 7 2.7c2 0 3.8 1.1 5 3.3 1.2-2.2 3-3.3 5-3.3 2.6 0 5 2.1 5 5.1 0 3.8-3.2 7.6-10 13.2z"/></symbol>
-      <symbol id="flourish" viewBox="0 0 64 64">
-        <g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 5C22 6 38 16 42 36"/><path d="M5 4C6 22 16 38 36 42"/>
-          <path d="M14 14c7-1 13 3 15 9-7 1-13-3-15-9z"/><path d="M24 30c4 4 9 6 14 5-2-5-8-8-14-5z"/>
-          <path d="M30 22c4-3 9-3 13 0-3 4-9 4-13 0z"/><path d="M9 25c-1 5 1 9 5 12 1-5-1-9-5-12z"/>
-          <path d="M44 41c4 2 8 7 8 14"/><path d="M41 44c2 4 7 8 14 8"/>
-        </g>
-        <circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="52" cy="56" r="1.4" fill="currentColor"/><circle cx="56" cy="52" r="1.4" fill="currentColor"/>
-      </symbol>
-      <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.045" numOctaves="3" seed="4" result="big"/>
-        <feDisplacementMap in="SourceGraphic" in2="big" scale="10" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="fine"/>
-        <feDisplacementMap in="d1" in2="fine" scale="3.5" xChannelSelector="G" yChannelSelector="R"/>
-      </filter>
-    </defs>
-  </svg>
-
   <div class="grain" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
 
+  <div class="velvet" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
   <main class="experience">
-    <!-- ================= INTRO: closed envelope ================= -->
+    <header class="topline"><span>✦</span><span>A LITTLE SOMETHING, MADE WITH LOVE</span><span>✦</span></header>
+
     <section class="intro" id="intro">
-      <header class="topline"><span>✦</span><span>A LITTLE SOMETHING, MADE WITH LOVE</span><span>✦</span></header>
       <p class="eyebrow">TO SOMEONE VERY SPECIAL</p>
-      <h1>For my <em>Tsuki</em><svg class="hrt heart"><use href="#heart"/></svg></h1>
+      <h1>For my <em>Tsuki</em><span class="heart">♡</span></h1>
       <p class="intro-copy">I made a little world just for you.</p>
 
       <button class="envelope-button" id="openLetter" aria-label="Open your letter">
         <span class="envelope-halo"></span>
         <span class="envelope-stage">
+          <span class="letter-peek" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <img class="envelope-photo" src="envelope.png" alt="An ornate burgundy envelope sealed with a heart">
+          <span class="seal-burst" aria-hidden="true"></span>
           <span class="envelope-glint"></span>
         </span>
         <span class="open-hint"><i>✦</i> TAP TO OPEN <i>✦</i></span>
@@ -57,89 +40,54 @@
       <p class="little-note">A letter from my heart to yours ♡</p>
     </section>
 
-    <!-- ================= SCENE: letter + rose ================= -->
-    <section class="scene" id="letterScene" aria-hidden="true">
-      <div class="stage" id="stage">
+    <section class="letter-scene" id="letterScene" aria-hidden="true">
+      <span class="sp sp1"></span><span class="sp sp2"></span><span class="sp sp3"></span><span class="sp sp4"></span>
+      <span class="sp sp5"></span><span class="sp sp6"></span><span class="sp sp7"></span><span class="sp sp8"></span>
 
-        <i class="deco-petal" style="--x:455px;--y:62px;--r:32deg;--s:.8"></i>
-        <i class="deco-petal" style="--x:1470px;--y:70px;--r:-28deg;--s:1.25"></i>
-        <i class="deco-petal blur" style="--x:55px;--y:235px;--r:60deg;--s:.9"></i>
-        <i class="deco-petal" style="--x:345px;--y:292px;--r:-20deg;--s:.85"></i>
-        <i class="deco-petal blur" style="--x:130px;--y:405px;--r:10deg;--s:1.5"></i>
-        <i class="deco-petal" style="--x:278px;--y:395px;--r:-40deg;--s:.45"></i>
-        <i class="deco-petal" style="--x:395px;--y:518px;--r:-12deg;--s:.95"></i>
-        <i class="deco-petal" style="--x:1478px;--y:250px;--r:25deg;--s:.7"></i>
-        <i class="deco-petal" style="--x:1398px;--y:172px;--r:-35deg;--s:.35"></i>
-        <i class="deco-petal blur" style="--x:1300px;--y:690px;--r:70deg;--s:1"></i>
-        <i class="deco-petal front" style="--x:362px;--y:652px;--r:-18deg;--s:2.1"></i>
-        <i class="deco-petal front" style="--x:1000px;--y:772px;--r:50deg;--s:.5"></i>
+      <header class="scene-heading">
+        <div class="scene-kicker"><span></span>A LITTLE SOMETHING <b>♥</b> MADE WITH LOVE<span></span></div>
+        <p>TO SOMEONE VERY SPECIAL</p>
+        <h2>For my <em>Tsuki</em> <span>♡</span></h2>
+        <div class="scene-subtitle"><i></i>I made a little world just for you.<i></i></div>
+      </header>
 
-        <header class="scene-heading">
-          <div class="scene-kicker"><span></span>A LITTLE SOMETHING <svg class="hrt"><use href="#heart"/></svg> MADE WITH LOVE<span></span></div>
-          <p class="scene-eyebrow">TO SOMEONE VERY SPECIAL</p>
-          <h2>For my <em>Tsuki</em> <svg class="hrt"><use href="#heart"/></svg></h2>
-          <div class="scene-subtitle"><i></i>I made a little world just for you.<i></i></div>
-        </header>
-
-        <article class="letter">
-          <div class="paper"></div>
-          <div class="frame"></div>
-          <svg class="corner tl"><use href="#flourish"/></svg>
-          <svg class="corner tr"><use href="#flourish"/></svg>
-          <svg class="corner bl"><use href="#flourish"/></svg>
-          <svg class="corner br"><use href="#flourish"/></svg>
-
-          <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
-            <defs>
-              <radialGradient id="waxG" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#e8545e"/><stop offset=".55" stop-color="#a8162f"/><stop offset="1" stop-color="#4c0b1d"/></radialGradient>
-              <radialGradient id="waxHi" cx="30%" cy="22%" r="40%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            </defs>
-            <path d="M96.4 50.0 L97.8 52.5 L98.5 55.1 L98.0 57.6 L96.4 59.9 L94.2 61.8 L91.7 63.6 L89.5 65.1 L87.7 66.8 L86.5 68.6 L85.8 70.7 L85.2 72.9 L84.6 75.2 L83.8 77.3 L82.6 79.4 L81.2 81.2 L79.6 82.9 L77.9 84.4 L76.0 85.8 L74.0 87.0 L71.9 88.0 L69.7 88.7 L67.5 89.3 L65.4 90.1 L63.3 91.0 L61.4 92.4 L59.4 94.1 L57.3 95.9 L55.0 97.3 L52.5 98.0 L50.0 97.7 L47.6 96.4 L45.3 94.4 L43.3 92.0 L41.5 89.9 L39.7 88.5 L37.7 87.8 L35.5 87.8 L33.0 88.1 L30.4 88.4 L27.9 88.4 L25.5 87.8 L23.3 86.7 L21.5 85.2 L19.8 83.5 L18.3 81.7 L16.9 79.8 L15.5 77.9 L14.3 75.9 L13.2 73.9 L12.1 71.9 L10.9 69.9 L9.6 68.0 L8.1 66.1 L6.6 64.1 L5.2 62.0 L4.4 59.7 L4.3 57.2 L5.1 54.7 L6.6 52.3 L8.4 50.0 L10.0 47.9 L10.9 45.9 L11.0 43.8 L10.4 41.6 L9.2 39.1 L8.0 36.4 L7.3 33.6 L7.3 31.0 L8.1 28.7 L9.6 26.7 L11.4 25.0 L13.4 23.4 L15.4 22.0 L17.2 20.5 L19.0 19.0 L20.7 17.5 L22.5 16.0 L24.3 14.6 L26.1 13.2 L27.9 11.8 L29.8 10.3 L31.7 9.0 L33.8 7.9 L36.1 7.3 L38.6 7.4 L41.1 8.0 L43.5 8.9 L45.8 9.8 L47.9 10.1 L50.0 9.7 L52.2 8.6 L54.5 6.9 L57.1 5.1 L59.8 3.9 L62.5 3.5 L64.9 4.1 L67.0 5.6 L68.8 7.7 L70.4 10.0 L71.9 12.1 L73.4 14.0 L75.1 15.5 L76.9 16.8 L78.7 18.1 L80.5 19.5 L82.3 20.9 L83.9 22.5 L85.5 24.2 L87.0 26.0 L88.3 27.9 L89.3 30.0 L90.0 32.2 L90.3 34.5 L90.3 36.9 L90.2 39.2 L90.5 41.4 L91.2 43.5 L92.6 45.5 L94.5 47.7Z" fill="url(#waxG)"/>
-            <circle cx="50" cy="50" r="31" fill="none" stroke="#ff9a8a" stroke-opacity=".35" stroke-width="2"/>
-            <circle cx="50" cy="50" r="29" fill="none" stroke="#3a0716" stroke-opacity=".45" stroke-width="1.4"/>
-            <g transform="translate(26 25.5) scale(2)"><use href="#heart" width="24" height="24" fill="#7d1026" stroke="#3a0716" stroke-width=".9" stroke-opacity=".7"/></g>
-            <g transform="translate(26 24.6) scale(2)"><use href="#heart" width="24" height="24" fill="none" stroke="#ff9a8a" stroke-opacity=".55" stroke-width=".7"/></g>
-            <ellipse cx="38" cy="30" rx="24" ry="15" fill="url(#waxHi)"/>
-          </svg>
-
-          <div class="letter-inner">
-            <p class="salutation">My dearest Tsuki, <svg class="hrt"><use href="#heart"/></svg></p>
-            <div class="letter-content" id="letterContent">
-              <p>I wish you could see yourself through my eyes, even just for a moment. Maybe then you'd understand how special you are to me and how much happiness you bring into my life.</p>
-              <p>Being your person is something I'll never take for granted. I want to be the one you run to when you're happy, the one you lean on when things get difficult, and the one who reminds you every single day how loved you are.</p>
-              <p>I'll never get tired of making you smile, annoying you with my love, or finding little ways to make your days better. You deserve all the happiness in the world, and I'll always do my best to add a little more of it to your life.</p>
-              <p>I don't know what every tomorrow will look like, but I know one thing: I want you in all of them. Through every season, every little adventure, every difficult day and every beautiful moment.</p>
-              <p>And if the world ever feels too heavy, remember that you don't have to carry everything alone. You have me, Tsuki. Not just on the easy days, but on the days when you need someone the most.</p>
-              <p class="promise">You are my favorite part of life, my sweetest feeling, and my little piece of happiness.</p>
-              <p class="closing">I love you more than these words could ever explain. <span class="three"><svg class="hrt"><use href="#heart"/></svg><svg class="hrt"><use href="#heart"/></svg><svg class="hrt"><use href="#heart"/></svg></span></p>
-            </div>
-            <div class="letter-bottom"><span class="yours">Always yours,</span><span class="signature">B.</span></div>
-          </div>
-        </article>
-
-        <aside class="rose" aria-label="A red rose for Tsuki">
-          <span class="rose-glow"></span>
-          <img class="rose-photo" src="rose.png" alt="A deep red rose tied with a burgundy ribbon">
-          <span class="rose-tag"><b></b>For my<em>Tsuki <svg class="hrt"><use href="#heart"/></svg></em></span>
-        </aside>
-
-        <div class="final-note">
-          <span class="final-line"><svg class="hrt"><use href="#heart"/></svg></span>
-          <p>No matter how many times I live this life,</p>
-          <h2>I'd still choose you, <em>my Tsuki.</em> <svg class="hrt"><use href="#heart"/></svg></h2>
-          <button class="replay" id="replay" type="button">Forever and always <svg class="hrt"><use href="#heart"/></svg> <span>⌄</span></button>
+      <article class="letter-card">
+        <div class="paper-corner corner-tl">❧</div><div class="paper-corner corner-tr">❧</div>
+        <div class="paper-corner corner-bl">❧</div><div class="paper-corner corner-br">❧</div>
+        <div class="letter-content">
+          <p class="salutation">My dearest Tsuki, <span>♡</span></p>
+          <p>I wish you could see yourself through my eyes, even just for a moment. Maybe then you'd understand how special you are to me and how much happiness you bring into my life.</p>
+          <p>Being your person is something I'll never take for granted. I want to be the one you run to when you're happy, the one you lean on when things get difficult, and the one who reminds you every single day how loved you are.</p>
+          <p>I'll never get tired of making you smile, annoying you with my love, or finding little ways to make your days better. You deserve all the happiness in the world, and I'll always do my best to add a little more of it to your life.</p>
+          <p>I don't know what every tomorrow will look like, but I know one thing: I want you in all of them. Through every season, every little adventure, every difficult day and every beautiful moment.</p>
+          <p>And if the world ever feels too heavy, remember that you don't have to carry everything alone. You have me, Tsuki. Not just on the easy days, but on the days when you need someone the most.</p>
+          <p class="promise">You are my favorite part of life, my sweetest feeling, and my little piece of happiness.</p>
+          <p class="closing">I love you more than these words could ever explain. <span>♡♡♡</span></p>
         </div>
+        <div class="letter-bottom"><span class="yours">Always yours,</span><span class="signature">B.</span></div>
+      </article>
+      <div class="wax-stamp"><span>♡</span></div>
+
+      <aside class="flower-side" aria-label="A red rose for Tsuki">
+        <span class="rose-glow"></span>
+        <img class="rose-photo" src="rose.png" alt="A deep red rose tied with a burgundy ribbon">
+        <span class="rose-tag"><b>For my</b><em>Tsuki</em><u>♡</u></span>
+      </aside>
+
+      <div class="final-note">
+        <span class="final-line"><b>♥</b></span>
+        <p>No matter how many times I live this life,</p>
+        <h2>I'd still choose you, <em>my Tsuki.</em> <span>♡</span></h2>
+        <button class="replay" id="replay">Forever and always ♡ <span>⌄</span></button>
       </div>
     </section>
 
     <footer class="footer"><span>MADE WITH LOVE</span><span>✦</span><span>FOR TSUKI</span></footer>
   </main>
 
-  <!-- backdrop of the opened scene (behind everything, not scaled) -->
-  <div class="scene-bg" aria-hidden="true">
-    <div class="velvet"></div>
-    <div class="vignette"></div>
-  </div>
+  <audio id="song" src="song.mp3" preload="auto"></audio>
+  <div id="ytHolder" aria-hidden="true"></div>
+  <button class="music-btn" id="musicBtn" aria-label="Music on/off" title="Music on/off"><span class="eq"><i></i><i></i><i></i><i></i></span></button>
 
   <script src="script.js"></script>
 </body>
